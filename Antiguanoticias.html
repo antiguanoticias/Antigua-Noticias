@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Antigua Noticias</title>
+<meta name="claude:search" content="Portal de noticias de Antigua Guatemala con notas escritas y videos, en turquesa y blanco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#009283;
+  --brand-ink:#00594f;
+  --paper:#ffffff;
+  --ink:#10201e;
+  --muted:#566763;
+  --rule:#d3e2de;
+  --soft:#eef6f4;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0d1716; --ink:#e7f2ef; --muted:#9db3ae; --rule:#243733; --soft:#152220; --brand-ink:#5fd3c4;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0d1716; --ink:#e7f2ef; --muted:#9db3ae; --rule:#243733; --soft:#152220; --brand-ink:#5fd3c4;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 "Source Sans 3",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--brand)}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+/* Cabecera */
+.mast{background:var(--brand);color:#fff;position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top,0px)}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;min-height:72px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand .an{font:700 38px/1 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;background:#fff;color:var(--brand);padding:4px 9px 6px;border-radius:6px}
+.brand .name{font:700 22px/1.05 "Source Serif 4",Georgia,serif}
+nav{display:flex;gap:20px;font-weight:600}
+nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{border-bottom-color:#fff}
+nav a:focus-visible,.brand:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* Portada */
+.front{display:grid;gap:28px;padding:28px 0 8px;grid-template-columns:1fr}
+@media (min-width:900px){.front{grid-template-columns:1.6fr 1fr}}
+.lead-media{aspect-ratio:16/9;background:var(--brand);color:#fff;display:grid;place-items:center;font:600 18px/1.3 "Source Serif 4",Georgia,serif;border-radius:4px}
+.kicker{margin:16px 0 0;color:var(--brand-ink);font-weight:700;font-size:15px}
+.lead h1{font:700 clamp(30px,4.6vw,48px)/1.08 "Source Serif 4",Georgia,serif;margin:8px 0 12px;letter-spacing:-.01em}
+.dek{font-size:20px;color:var(--muted);margin:0 0 18px;max-width:60ch}
+.sumario{color:var(--muted);font-size:16px;margin:6px 0 0}
+.text{margin-top:14px}
+.text p{margin:0 0 14px;max-width:68ch}
+.text p:last-child{margin-bottom:0}
+.side{border-top:1px solid var(--rule);padding-top:8px}
+@media (min-width:900px){.side{border-top:0;border-left:1px solid var(--rule);padding:0 0 0 24px}}
+.side article{padding:14px 0;border-bottom:1px solid var(--rule)}
+.side article:last-child{border-bottom:0}
+.side h2{font:700 21px/1.2 "Source Serif 4",Georgia,serif;margin:2px 0 0}
+.side .text p{font-size:16px}
+
+/* Details */
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--brand-ink);font-weight:700;display:inline-block}
+summary:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+details .text{margin-top:12px}
+
+/* Secciones */
+section.block{padding-top:28px}
+.sec{border-top:3px solid var(--ink);padding-top:10px;display:flex;align-items:baseline;justify-content:space-between}
+.sec h2{font:700 28px/1.1 "Source Serif 4",Georgia,serif;margin:0}
+.cards{display:grid;gap:24px;grid-template-columns:1fr;padding-top:18px}
+@media (min-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:960px){.cards{grid-template-columns:repeat(3,1fr)}}
+.cards h3{font:700 22px/1.2 "Source Serif 4",Georgia,serif;margin:4px 0 6px}
+.cards p{margin:0;color:var(--muted);font-size:16px}
+.vid{position:relative;aspect-ratio:16/9;background:var(--soft);border:1px solid var(--rule);border-radius:4px;display:grid;place-items:center}
+.vid span{width:58px;height:58px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:20px;padding-left:4px}
+
+/* Pie */
+footer{border-top:3px solid var(--brand);margin-top:44px;padding:24px 0 32px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Antigua Noticias, inicio">
+      <span class="an">AN</span>
+      <span class="name">Antigua Noticias</span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#notas">Notas</a>
+      <a href="#videos">Videos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio" class="wrap">
+
+  <section class="front" aria-label="Portada">
+    <article class="lead">
+      <div class="lead-media">Foto de la nota principal</div>
+      <p class="kicker">Justicia y política</p>
+      <h1>MP solicita antejuicio contra alcalde de Antigua Guatemala por caso MarbEx</h1>
+      <p class="dek">El Ministerio Público busca que se retire la inmunidad al alcalde Juan Manuel Asturias Sueiras, para investigar posibles irregularidades relacionadas con los cobros del sistema de estacionamiento municipal MarbEx.</p>
+      <div class="text">
+        <p>El Ministerio Público (MP) presentó una solicitud de antejuicio contra Juan Manuel Asturias Sueiras, alcalde de Antigua Guatemala, Sacatepéquez, como parte de las investigaciones relacionadas con el sistema de estacionamiento municipal MarbEx.</p>
+        <p>La acción busca que se pueda investigar al jefe edil por posibles delitos de abuso de autoridad y exacciones ilegales, ante señalamientos sobre la continuidad de los cobros por estacionamiento en la vía pública, pese a las resoluciones emitidas por la Corte de Constitucionalidad (CC).</p>
+        <p>De acuerdo con la información del MP, las diligencias también comprenden a integrantes del Concejo Municipal, debido a su posible participación en la aprobación y aplicación de las disposiciones relacionadas con el sistema.</p>
+        <p>Como parte de la investigación, fiscales del Ministerio Público, en coordinación con la Policía Nacional Civil (PNC), realizaron allanamientos, inspecciones, registros y secuestro de evidencias en instalaciones municipales y otros inmuebles.</p>
+        <p>El caso se desarrolla luego de que la Corte de Constitucionalidad suspendiera provisionalmente disposiciones del reglamento de estacionamiento. La investigación deberá establecer si las autoridades municipales acataron las resoluciones del máximo tribunal constitucional.</p>
+      </div>
+    </article>
+
+    <aside class="side" aria-label="Más notas">
+      <article>
+        <p class="kicker">Institucional</p>
+        <h2>CC declara inconstitucionales cobros municipales relacionados con terrenos y licencias de construcción</h2>
+        <p class="sumario">La Corte de Constitucionalidad dejó sin efecto disposiciones municipales sobre valores fiscales de inmuebles y cobros por licencias de construcción fuera del perímetro urbano colonial de Antigua Guatemala.</p>
+        <details>
+          <summary>Leer la nota completa</summary>
+          <div class="text">
+            <p>La Corte de Constitucionalidad (CC) declaró inconstitucionales varias disposiciones municipales relacionadas con la valoración fiscal de terrenos y el cobro de licencias de construcción en Antigua Guatemala, Sacatepéquez.</p>
+            <p>Las resoluciones representan un revés para las disposiciones aprobadas por la Municipalidad, luego de que se cuestionaran los criterios utilizados para establecer los valores de referencia de propiedades urbanas y rurales.</p>
+            <p>En uno de los expedientes, identificado como 1840-2026, el tribunal constitucional declaró inconstitucionales los criterios municipales utilizados para determinar el valor fiscal de los terrenos, dejando sin efecto las disposiciones que actualizaban dichos valores.</p>
+            <p>Asimismo, en el expediente 2184-2026, la CC declaró inconstitucional la disposición que permitía al Departamento de Control Urbano cobrar el 100% del valor de las licencias de construcción fuera del perímetro urbano colonial.</p>
+            <p>El tribunal también advirtió al Concejo Municipal que no podrá emitir nuevas disposiciones que reproduzcan el contenido de las normas declaradas inconstitucionales.</p>
+            <p>Las decisiones obligan a la Municipalidad a ajustar sus disposiciones conforme a lo resuelto por la máxima corte constitucional, en asuntos que afectan directamente la regulación de propiedades y construcciones en el municipio.</p>
+          </div>
+        </details>
+      </article>
+
+      <article>
+        <p class="kicker">Educación y seguridad</p>
+        <h2>Robo de equipo tecnológico en instituto de Antigua Guatemala genera preocupación en comunidad educativa</h2>
+        <p class="sumario">Personas desconocidas ingresaron al Instituto Normal para Varones Antonio Larrazábal y sustrajeron dispositivos utilizados en la formación académica de los estudiantes.</p>
+        <details>
+          <summary>Leer la nota completa</summary>
+          <div class="text">
+            <p>Un robo de equipo tecnológico fue denunciado en el Instituto Normal para Varones Antonio Larrazábal (INVAL), ubicado en Antigua Guatemala, Sacatepéquez, situación que generó preocupación entre integrantes de la comunidad educativa.</p>
+            <p>El hecho fue reportado el 8 de diciembre de 2026, luego de que personas desconocidas ingresaran a las instalaciones del establecimiento y sustrajeran dispositivos tecnológicos utilizados en las actividades académicas.</p>
+            <p>El equipo robado era parte de los recursos destinados a apoyar los procesos de enseñanza y aprendizaje de los estudiantes, por lo que su desaparición representa una afectación para las actividades educativas.</p>
+            <p>El incidente también pone nuevamente sobre la mesa la importancia de fortalecer las medidas de seguridad en los establecimientos públicos, especialmente aquellos que cuentan con equipo tecnológico y materiales destinados a la formación de estudiantes.</p>
+            <p>Hasta la información publicada por los medios consultados, no se habían detallado públicamente los responsables del hecho ni la recuperación de los dispositivos sustraídos.</p>
+          </div>
+        </details>
+      </article>
+    </aside>
+  </section>
+
+  <section id="notas" class="block" aria-labelledby="t-notas">
+    <div class="sec"><h2 id="t-notas">Más notas</h2></div>
+    <div class="cards">
+      <article>
+        <p class="kicker">Seguridad</p>
+        <h3>Extorsiones y ataques armados afectan transporte extraurbano entre Antigua Guatemala y la capital</h3>
+        <p class="sumario">Las amenazas de estructuras criminales y un ataque armado contra una unidad de transporte obligaron a suspender el servicio extraurbano, afectando a usuarios que diariamente se movilizan entre Antigua Guatemala y la ciudad capital.</p>
+        <details>
+          <summary>Leer la nota completa</summary>
+          <div class="text">
+            <p>La inseguridad volvió a afectar la movilidad de los habitantes de Antigua Guatemala y municipios cercanos, luego de que empresas de transporte extraurbano suspendieran sus operaciones debido a amenazas de extorsión y ataques contra trabajadores del sector.</p>
+            <p>La situación se agravó después de un ataque armado contra una unidad de Transportes Orellana en el kilómetro 29.5 de la ruta Interamericana, en jurisdicción de Santiago Sacatepéquez. El incidente provocó que pasajeros y trabajadores necesitaran asistencia de los cuerpos de socorro.</p>
+            <p>Los transportistas denunciaron amenazas y exigencias económicas por parte de estructuras criminales, situación que generó temor entre pilotos, ayudantes y usuarios del servicio.</p>
+            <p>La suspensión obligó a numerosas personas a buscar alternativas para trasladarse hacia sus centros de trabajo, establecimientos educativos y otros destinos.</p>
+            <p>Tras reuniones y acuerdos con autoridades de seguridad, las gremiales anunciaron la reanudación del servicio a partir del 4 de diciembre. Sin embargo, advirtieron que la continuidad de las operaciones dependería de que se mantuvieran las medidas de protección en las rutas.</p>
+            <p>El caso evidencia los desafíos de seguridad que enfrenta el transporte público y la necesidad de garantizar condiciones para que trabajadores y pasajeros puedan movilizarse sin amenazas.</p>
+          </div>
+        </details>
+      </article>
+
+      <article>
+        <p class="kicker">Sucesos</p>
+        <h3>Localizan vehículo señalado de causar daños a viviendas en Antigua Guatemala</h3>
+        <p class="sumario">La Policía Municipal de Tránsito localizó el automóvil que presuntamente impactó contra dos viviendas en la 6a. avenida norte y posteriormente abandonó el lugar.</p>
+        <details>
+          <summary>Leer la nota completa</summary>
+          <div class="text">
+            <p>Un vehículo señalado de ocasionar daños materiales a dos viviendas en Antigua Guatemala fue localizado por las autoridades, luego de que el incidente quedara registrado por cámaras de seguridad.</p>
+            <p>El hecho ocurrió en la 6a. avenida norte, donde las imágenes mostraron cómo un automóvil perdió el control, subió a la banqueta e impactó contra estructuras colocadas en un inmueble que se encontraba en construcción.</p>
+            <p>Posteriormente, el conductor retrocedió y volvió a colisionar contra una vivienda cercana, provocando daños materiales. Después del incidente, abandonó el lugar sin hacerse responsable de lo ocurrido.</p>
+            <p>Los propietarios afectados solicitaron apoyo para identificar al responsable y responder por los daños ocasionados.</p>
+            <p>Un día después de que se difundiera el caso, la Policía Municipal de Tránsito (PMT) informó sobre la localización de un automóvil que presuntamente estaría involucrado. El vehículo fue encontrado estacionado en contra de la vía y presentaba daños visibles.</p>
+            <p>Los agentes colocaron un cepo preventivo y posteriormente dieron aviso a la Policía Nacional Civil, que asumió el procedimiento debido a que ya existía una denuncia relacionada con el caso.</p>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <section id="videos" class="block" aria-labelledby="t-videos">
+    <div class="sec"><h2 id="t-videos">Videos</h2></div>
+    <div class="cards">
+      <article><div class="vid"><span role="img" aria-label="Reproducir video">▶</span></div><h3>Título del video</h3></article>
+      <article><div class="vid"><span role="img" aria-label="Reproducir video">▶</span></div><h3>Título del video</h3></article>
+      <article><div class="vid"><span role="img" aria-label="Reproducir video">▶</span></div><h3>Título del video</h3></article>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contacto">
+  <div class="wrap">
+    <span>Antigua Noticias, Antigua Guatemala</span>
+    <span>Contacto: correo@ejemplo.com</span>
+  </div>
+</footer>
+
+</body>
+</html>
